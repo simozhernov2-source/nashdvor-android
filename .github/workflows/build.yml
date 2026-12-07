@@ -42,11 +42,4 @@ jobs:
           name: NashDvor-APK
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          retentio
-          n-days: 7
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: NashDvor-APK
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          retention-days: 7
