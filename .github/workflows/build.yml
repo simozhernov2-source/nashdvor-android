@@ -9,10 +9,11 @@ on:
 
 jobs:
   build:
+    name: Build NashDvor
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v5
 
       - name: Setup Java
@@ -20,21 +21,29 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
-      - name: Setup Android
-        uses: android-actions/setup-android@v3
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: 'true'
+          log-accepted-android-sdk-licenses: 'false'
+          packages: 'platform-tools'
 
-      - name: Install SDK
-        run: sdkmanager "platform-tools"
+      - name: Grant Gradle permission
+        run: chmod +x ./gradlew
 
       - name: Build APK
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
 
-
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NashDvor-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retentio
+          n-days: 7
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
