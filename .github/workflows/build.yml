@@ -35,5 +35,4 @@ jobs:
         with:
           name: NashDvor-APK
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-fou
-          nd: error
+          if-no-files-found: error
