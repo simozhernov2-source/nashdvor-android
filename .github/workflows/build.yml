@@ -20,9 +20,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-        
+
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
 
       - name: Grant permission
         run: chmod +x ./gradlew
@@ -35,5 +37,5 @@ jobs:
         with:
           name: NashDvor-APK
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          
+          if-no-files-fou
+          nd: error
